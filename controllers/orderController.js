@@ -14,18 +14,29 @@ const addOrderItems = asyncHandler(async (req, res) => {
     const settings = await Settings.findOne() || { taxRate: 0.15, shippingThreshold: 100, flatShippingRate: 10 };
 
     if (cart && cart.items.length > 0) {
-        const itemsPrice = cart.items.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+        // Filter out items where product is null or undefined (likely deleted)
+        const validItems = cart.items.filter(item => item && item.product);
+
+        if (validItems.length === 0) {
+            res.status(400);
+            throw new Error('Your cart contains items that are no longer available. Please update your cart.');
+        }
+
+        const itemsPrice = validItems.reduce((acc, item) => {
+            const price = item.product?.price || item.priceAtAdd || 0;
+            return acc + price * item.quantity;
+        }, 0);
         const shippingPrice = itemsPrice > settings.shippingThreshold ? 0 : settings.flatShippingRate;
         const taxPrice = Number((settings.taxRate * itemsPrice).toFixed(2));
         const totalPrice = itemsPrice + shippingPrice + taxPrice;
 
         const order = new Order({
-            orderItems: cart.items.map(item => ({
-                name: item.product.name,
+            orderItems: validItems.map(item => ({
+                name: item.product?.name || 'Deleted Product',
                 quantity: item.quantity,
-                image: item.product.image,
-                priceAtPurchase: item.product.price,
-                product: item.product._id,
+                image: item.product?.image || '',
+                priceAtPurchase: item.product?.price || item.priceAtAdd || 0,
+                product: item.product?._id || item._id,
             })),
             user: req.user._id,
             shippingAddress,
@@ -37,7 +48,7 @@ const addOrderItems = asyncHandler(async (req, res) => {
         });
 
         // Pre-check stock for all items
-        for (const item of cart.items) {
+        for (const item of validItems) {
             if (item.product.countInStock < item.quantity) {
                 res.status(400);
                 throw new Error(`Insufficient stock for product: ${item.product.name}`);
@@ -48,7 +59,7 @@ const addOrderItems = asyncHandler(async (req, res) => {
 
         // 3. Atomically update inventory stock
         // We use findOneAndUpdate with a countInStock check to prevent race conditions
-        const stockUpdatePromises = cart.items.map(async (item) => {
+        const stockUpdatePromises = validItems.map(async (item) => {
             const updatedProduct = await item.product.constructor.findOneAndUpdate(
                 {
                     _id: item.product._id,

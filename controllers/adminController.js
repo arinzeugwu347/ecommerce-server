@@ -18,6 +18,10 @@ const getDashboardStats = asyncHandler(async (req, res) => {
 
     const totalSales = salesTotalData.length > 0 ? salesTotalData[0].totalSales : 0;
 
+    // Separate counts for better clarity
+    const paidOrderCount = await Order.countDocuments({ isPaid: true });
+    const pendingOrderCount = await Order.countDocuments({ isPaid: false });
+
     // 1. Calculate Time Ranges for Trend Comparisons
     const days = parseInt(req.query.days) || 30;
     const now = new Date();
@@ -135,7 +139,8 @@ const getDashboardStats = asyncHandler(async (req, res) => {
     res.json({
         stats: {
             sales: totalSales,
-            orders: orderCount,
+            orders: paidOrderCount,
+            pendingOrders: pendingOrderCount,
             products: productCount,
             users: userCount,
             salesTrend,

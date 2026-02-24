@@ -33,6 +33,17 @@ const getOrCreateCart = async (req) => {
 const getCart = asyncHandler(async (req, res) => {
     const cart = await getOrCreateCart(req);
     await cart.populate('items.product');
+
+    // Filter out items where product is null (likely deleted)
+    const originalLength = cart.items.length;
+    cart.items = cart.items.filter(item => item.product !== null);
+
+    // If items were removed, save the cleaned cart
+    if (cart.items.length !== originalLength) {
+        await cart.save();
+        logger.info({ userId: req.user?._id, sessionId: req.sessionID }, 'Removed items with missing products from cart');
+    }
+
     res.json(cart);
 });
 

@@ -80,6 +80,7 @@ app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/api/settings', require('./routes/settingsRoutes'));
 app.use('/api/upload', require('./routes/uploadRoutes'));
 app.use('/api/categories', require('./routes/categoryRoutes'));
+app.use('/api/wishlist', require('./routes/wishlistRoutes'));
 
 // Root route
 app.get('/', (req, res) => {
