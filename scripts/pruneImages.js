@@ -4,6 +4,7 @@ const path = require('path');
 const Product = require(path.join(__dirname, '../models/Product'));
 const https = require('https');
 const http = require('http');
+const logger = require('../config/logger');
 
 dotenv.config({ path: path.join(__dirname, '../.env') });
 
@@ -46,11 +47,11 @@ const dryRun = process.argv.includes('--dry-run');
 const pruneImages = async () => {
     try {
         await mongoose.connect(process.env.MONGO_URI);
-        console.log('Connected to MongoDB');
-        if (dryRun) console.log('*** DRY RUN MODE - No changes will be saved ***');
+        logger.info('Connected to MongoDB');
+        if (dryRun) logger.warn('*** DRY RUN MODE - No changes will be saved ***');
 
         const products = await Product.find({});
-        console.log(`Checking ${products.length} products...`);
+        logger.info(`Checking ${products.length} products...`);
 
         let removedCount = 0;
         let updatedCount = 0;
@@ -60,7 +61,7 @@ const pruneImages = async () => {
             const isMainImageValid = await checkUrl(product.image);
 
             if (!isMainImageValid) {
-                console.log(`[${dryRun ? 'WOULD REMOVE' : 'REMOVING'}] Product "${product.name}" - Main image broken: ${product.image}`);
+                logger.info(`[${dryRun ? 'WOULD REMOVE' : 'REMOVING'}] Product "${product.name}" - Main image broken: ${product.image}`);
                 if (!dryRun) await Product.findByIdAndDelete(product._id);
                 removedCount++;
                 continue; // Move to next product
@@ -75,7 +76,7 @@ const pruneImages = async () => {
                     if (await checkUrl(imgUrl)) {
                         validImages.push(imgUrl);
                     } else {
-                        console.log(`[${dryRun ? 'WOULD CLEANUP' : 'CLEANUP'}] Product "${product.name}" - Removing broken sub-image: ${imgUrl}`);
+                        logger.info(`[${dryRun ? 'WOULD CLEANUP' : 'CLEANUP'}] Product "${product.name}" - Removing broken sub-image: ${imgUrl}`);
                     }
                 }
 
@@ -87,14 +88,14 @@ const pruneImages = async () => {
             }
         }
 
-        console.log('-----------------------------------');
-        console.log(`Cleanup Complete!`);
-        console.log(`Products Removed (broken main image): ${removedCount}`);
-        console.log(`Products Updated (removed broken sub-images): ${updatedCount}`);
+        logger.info('-----------------------------------');
+        logger.info('Cleanup Complete!');
+        logger.info(`Products Removed (broken main image): ${removedCount}`);
+        logger.info(`Products Updated (removed broken sub-images): ${updatedCount}`);
 
         process.exit(0);
     } catch (error) {
-        console.error('Error during cleanup:', error);
+        logger.error({ error: error.message }, 'Error during cleanup');
         process.exit(1);
     }
 };

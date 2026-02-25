@@ -7,7 +7,6 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 const mongoose = require('mongoose');
-require('colors');
 const User = require('./models/User');
 const Product = require('./models/Product');
 const Category = require('./models/Category');
@@ -15,6 +14,7 @@ const Order = require('./models/Order');
 const Cart = require('./models/Cart');
 const Settings = require('./models/Settings');
 const Wishlist = require('./models/Wishlist');
+const logger = require('./config/logger');
 
 const importData = async () => {
     try {
@@ -486,10 +486,10 @@ const importData = async () => {
 
         await Product.create(products);
 
-        console.log('Data Imported!'.green.inverse);
+        logger.info('Data Imported!');
         process.exit();
     } catch (error) {
-        console.error(`${error}`.red.inverse);
+        logger.error({ error: error.message }, 'Error in seeder');
         process.exit(1);
     }
 };
@@ -504,10 +504,10 @@ const destroyData = async () => {
         await Category.deleteMany();
         await Wishlist.deleteMany();
 
-        console.log('Data Destroyed!'.red.inverse);
+        logger.info('Data Destroyed!');
         process.exit();
     } catch (error) {
-        console.error(`${error}`.red.inverse);
+        logger.error({ error: error.message }, 'Error destroying data');
         process.exit(1);
     }
 };
