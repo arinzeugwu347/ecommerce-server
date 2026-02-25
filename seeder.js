@@ -97,7 +97,7 @@ const importData = async () => {
             {
                 user: adminUser._id,
                 name: 'Mechanical Gaming Keyboard',
-                image: 'https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=800&auto=format&fit=crop&q=60',
+                image: 'https://images.unsplash.com/photo-1618384800394-2456b9c96901?w=800&auto=format&fit=crop&q=60',
                 brand: 'GameClick',
                 category: 'Electronics',
                 description: 'Tactile and responsive gaming keyboard with RGB backlighting.',
@@ -213,7 +213,7 @@ const importData = async () => {
             {
                 user: adminUser._id,
                 name: 'Minimalist Floor Lamp',
-                image: 'https://images.unsplash.com/photo-1507473885765-e6ed657fabb9?w=800&auto=format&fit=crop&q=60',
+                image: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800&auto=format&fit=crop&q=60',
                 brand: 'Lumina',
                 category: 'Home & Garden',
                 description: 'Sleek and minimalist floor lamp to brighten up any modern living space.',
@@ -227,7 +227,7 @@ const importData = async () => {
             {
                 user: adminUser._id,
                 name: 'Non-Stick Cookware Set',
-                image: 'https://images.unsplash.com/photo-1584990344468-5a4ce140c83a?w=800&auto=format&fit=crop&q=60',
+                image: 'https://images.unsplash.com/photo-1583210452924-4f056d687440?w=800&auto=format&fit=crop&q=60',
                 brand: 'ChefChoice',
                 category: 'Home & Garden',
                 description: 'A 10-piece non-stick cookware set for effortless healthy cooking.',
@@ -241,7 +241,7 @@ const importData = async () => {
             {
                 user: adminUser._id,
                 name: 'Memory Foam Pillow',
-                image: 'https://images.unsplash.com/photo-1595191628134-26a992882aa1?w=800&auto=format&fit=crop&q=60',
+                image: 'https://images.unsplash.com/photo-1631677461626-4740e2b4f2a7?w=800&auto=format&fit=crop&q=60',
                 brand: 'RestWell',
                 category: 'Home & Garden',
                 description: 'Ergonomic memory foam pillow for a deeper and more restful sleep.',
@@ -255,7 +255,7 @@ const importData = async () => {
             {
                 user: adminUser._id,
                 name: 'Succulent Plant Set',
-                image: 'https://images.unsplash.com/photo-1446071103084-c257b5f70672?w=800&auto=format&fit=crop&q=60',
+                image: 'https://images.unsplash.com/photo-1509423350716-97f9360b4e10?w=800&auto=format&fit=crop&q=60',
                 brand: 'GreenThumb',
                 category: 'Home & Garden',
                 description: 'A collection of 3 beautiful, low-maintenance succulent plants.',
