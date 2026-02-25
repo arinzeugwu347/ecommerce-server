@@ -1,0 +1,10 @@
+﻿
+> ecommerce-backend@1.0.0 lint
+> eslint .
+
+
+C:\Users\Haka\Documents\work\ecommerce-app\backend\seeder.js
+  2:7  warning  'path' is assigned a value but never used  no-unused-vars
+
+Γ£û 1 problem (0 errors, 1 warning)
+

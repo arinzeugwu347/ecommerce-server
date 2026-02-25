@@ -5,6 +5,10 @@ const Wishlist = require('../models/Wishlist');
 // @route   GET /api/wishlist
 // @access  Private
 const getWishlist = asyncHandler(async (req, res) => {
+    if (!req.user) {
+        res.status(401);
+        throw new Error('User not found');
+    }
     let wishlist = await Wishlist.findOne({ user: req.user._id }).populate('products');
 
     if (!wishlist) {
@@ -20,6 +24,10 @@ const getWishlist = asyncHandler(async (req, res) => {
 const addToWishlist = asyncHandler(async (req, res) => {
     const { productId } = req.body;
 
+    if (!req.user) {
+        res.status(401);
+        throw new Error('User not found');
+    }
     let wishlist = await Wishlist.findOne({ user: req.user._id });
 
     if (!wishlist) {

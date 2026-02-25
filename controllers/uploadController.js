@@ -1,5 +1,4 @@
 const asyncHandler = require('express-async-handler');
-const logger = require('../config/logger');
 
 // @desc    Upload image to Cloudinary
 // @route   POST /api/upload
@@ -18,4 +17,19 @@ const uploadImage = asyncHandler(async (req, res) => {
     });
 });
 
-module.exports = { uploadImage };
+// @desc    Upload profile image to Cloudinary
+// @route   POST /api/upload/profile
+// @access  Private
+const uploadProfileImage = asyncHandler(async (req, res) => {
+    if (!req.file) {
+        res.status(400);
+        throw new Error('No file uploaded');
+    }
+
+    res.json({
+        url: req.file.path,
+        message: 'Profile image uploaded successfully'
+    });
+});
+
+module.exports = { uploadImage, uploadProfileImage };

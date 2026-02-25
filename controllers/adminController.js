@@ -8,7 +8,7 @@ const User = require('../models/User');
 // @access  Private/Admin
 const getDashboardStats = asyncHandler(async (req, res) => {
     const productCount = await Product.countDocuments();
-    const orderCount = await Order.countDocuments();
+    await Order.countDocuments();
     const userCount = await User.countDocuments();
 
     const salesTotalData = await Order.aggregate([

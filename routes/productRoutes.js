@@ -7,6 +7,7 @@ const {
     createProduct,
     updateProduct,
     createProductReview,
+    deleteProductReview,
     getTopProducts,
     getCategories,
 } = require('../controllers/productController');
@@ -15,7 +16,7 @@ const { protect, admin } = require('../middleware/authMiddleware');
 router.route('/').get(getProducts).post(protect, admin, createProduct);
 router.route('/categories').get(getCategories);
 router.route('/top').get(getTopProducts);
-router.route('/:id/reviews').post(protect, createProductReview);
+router.route('/:id/reviews').post(protect, createProductReview).delete(protect, deleteProductReview);
 router.route('/:id')
     .get(getProductById)
     .delete(protect, admin, deleteProduct)

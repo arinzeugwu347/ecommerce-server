@@ -78,7 +78,7 @@ const addToCart = asyncHandler(async (req, res) => {
     } catch (error) {
         logger.error({ error: error.message, userId: req.user?._id, sessionId: req.sessionID }, 'Failed to save cart during addToCart');
         res.status(500);
-        throw new Error('Failed to update cart');
+        throw new Error('Failed to update cart', { cause: error });
     }
 });
 
@@ -102,7 +102,7 @@ const updateCartItem = asyncHandler(async (req, res) => {
         } catch (error) {
             logger.error({ error: error.message, productId: req.params.productId }, 'Failed to save cart during updateCartItem');
             res.status(500);
-            throw new Error('Failed to update cart quantity');
+            throw new Error('Failed to update cart quantity', { cause: error });
         }
     } else {
         res.status(404);
@@ -127,7 +127,7 @@ const removeFromCart = asyncHandler(async (req, res) => {
     } catch (error) {
         logger.error({ error: error.message, productId: req.params.productId }, 'Failed to save cart during removeFromCart');
         res.status(500);
-        throw new Error('Failed to remove item from cart');
+        throw new Error('Failed to remove item from cart', { cause: error });
     }
 });
 
@@ -143,7 +143,7 @@ const clearCart = asyncHandler(async (req, res) => {
     } catch (error) {
         logger.error({ error: error.message }, 'Failed to clear cart');
         res.status(500);
-        throw new Error('Failed to clear cart');
+        throw new Error('Failed to clear cart', { cause: error });
     }
 });
 

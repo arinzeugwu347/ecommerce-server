@@ -35,7 +35,7 @@ const getProducts = asyncHandler(async (req, res) => {
     const filter = { ...keyword, ...categoryFilter };
 
     // Sorting logic
-    let sort = {};
+    let sort;
     switch (req.query.sort) {
         case 'newest':
             sort = { createdAt: -1 };
@@ -238,8 +238,53 @@ const createProductReview = asyncHandler(async (req, res) => {
         } catch (error) {
             logger.error({ error: error.message, productId: product._id }, 'Failed to save product review');
             res.status(500);
-            throw new Error('Failed to save review');
+            throw new Error('Failed to save review', { cause: error });
         }
+    } else {
+        res.status(404);
+        throw new Error('Product not found');
+    }
+});
+
+// @desc    Delete a review
+// @route   DELETE /api/products/:id/reviews
+// @access  Private
+const deleteProductReview = asyncHandler(async (req, res) => {
+    const { reviewId } = req.body;
+
+    const product = await Product.findOne({
+        $or: [{ _id: req.params.id.match(/^[0-9a-fA-F]{24}$/) ? req.params.id : null }, { slug: req.params.id }]
+    });
+
+    if (product) {
+        const review = product.reviews.find((r) => r._id.toString() === reviewId);
+
+        if (!review) {
+            res.status(404);
+            throw new Error('Review not found');
+        }
+
+        // Check if the user is the review author or an admin
+        if (review.user.toString() !== req.user._id.toString() && req.user.role !== 'admin') {
+            res.status(403);
+            throw new Error('Not authorized to delete this review');
+        }
+
+        // Remove the review
+        product.reviews = product.reviews.filter((r) => r._id.toString() !== reviewId);
+
+        product.numReviews = product.reviews.length;
+
+        if (product.numReviews > 0) {
+            product.rating =
+                product.reviews.reduce((acc, item) => item.rating + acc, 0) /
+                product.reviews.length;
+        } else {
+            product.rating = 0;
+        }
+
+        await product.save();
+        res.json({ message: 'Review deleted successfully' });
     } else {
         res.status(404);
         throw new Error('Product not found');
@@ -279,6 +324,7 @@ module.exports = {
     createProduct,
     updateProduct,
     createProductReview,
+    deleteProductReview,
     getTopProducts,
     getCategories
 };

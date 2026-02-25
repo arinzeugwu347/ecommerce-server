@@ -24,6 +24,10 @@ const userSchema = mongoose.Schema(
             unique: true,
             sparse: true, // Allows null/multiple users without googleId
         },
+        avatar: {
+            type: String,
+            default: '',
+        },
         role: {
             type: String,
             enum: ['user', 'admin'],

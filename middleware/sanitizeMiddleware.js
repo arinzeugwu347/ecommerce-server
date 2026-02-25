@@ -26,8 +26,8 @@ const deepSanitize = (obj, seen = new WeakSet()) => {
                     logger.warn({ key, context: 'Sanitization' }, 'Removed prohibited MongoDB operator/dot');
                     try {
                         delete obj[key];
-                    } catch (e) {
-                        logger.error({ key, error: e.message }, 'Failed to delete prohibited key - object might be frozen');
+                    } catch (_e) {
+                        logger.error({ key, error: _e.message }, 'Failed to delete prohibited key - object might be frozen');
                     }
                 } else {
                     deepSanitize(obj[key], seen);
@@ -56,8 +56,8 @@ const sanitizeMiddleware = (req, res, next) => {
                             continue;
                         }
                         delete req.query[key];
-                    } catch (e) {
-                        logger.error({ key, error: e.message }, 'Could not delete query param - might be read-only or frozen');
+                    } catch (_e) {
+                        logger.error({ key, error: _e.message }, 'Could not delete query param - might be read-only or frozen');
                     }
                 } else if (typeof req.query[key] === 'object') {
                     deepSanitize(req.query[key]);
@@ -71,7 +71,7 @@ const sanitizeMiddleware = (req, res, next) => {
                     logger.warn({ key, context: 'Params Sanitization' }, 'Attempting to remove prohibited key from params');
                     try {
                         delete req.params[key];
-                    } catch (e) {
+                    } catch {
                         logger.error({ key }, 'Could not delete route param - might be read-only');
                     }
                 } else if (typeof req.params[key] === 'object') {

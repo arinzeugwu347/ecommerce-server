@@ -23,7 +23,7 @@ const handleStripeWebhook = asyncHandler(async (req, res) => {
 
     // Handle the event
     switch (event.type) {
-        case 'payment_intent.succeeded':
+        case 'payment_intent.succeeded': {
             const paymentIntent = event.data.object;
             const orderId = paymentIntent.metadata.orderId;
 
@@ -42,6 +42,7 @@ const handleStripeWebhook = asyncHandler(async (req, res) => {
                 logger.info(`Order ${orderId} marked as paid via Stripe webhook`);
             }
             break;
+        }
         default:
             logger.info(`Unhandled event type ${event.type}`);
     }

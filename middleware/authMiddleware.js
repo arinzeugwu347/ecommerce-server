@@ -18,11 +18,16 @@ const protect = asyncHandler(async (req, res, next) => {
 
             req.user = await User.findById(decoded.id).select('-password');
 
+            if (!req.user) {
+                res.status(401);
+                throw new Error('Not authorized, user not found');
+            }
+
             next();
         } catch (error) {
             logger.error({ error: error.message }, 'Authentication failed - Invalid token');
             res.status(401);
-            throw new Error('Not authorized, token failed');
+            throw new Error('Not authorized, token failed', { cause: error });
         }
     }
 

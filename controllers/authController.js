@@ -53,6 +53,7 @@ const loginUser = asyncHandler(async (req, res) => {
                 name: user.name,
                 email: user.email,
                 role: user.role,
+                avatar: user.avatar,
             },
             token: generateToken(user._id),
         });
@@ -99,6 +100,7 @@ const registerUser = asyncHandler(async (req, res) => {
                 name: user.name,
                 email: user.email,
                 role: user.role,
+                avatar: user.avatar,
             },
             token: generateToken(user._id),
         });
@@ -119,7 +121,7 @@ const googleLogin = asyncHandler(async (req, res) => {
         audience: process.env.GOOGLE_CLIENT_ID,
     });
 
-    const { name, email, sub: googleId, picture: avatar } = ticket.getPayload();
+    const { name, email, sub: googleId } = ticket.getPayload();
 
     let user = await User.findOne({ email });
 
@@ -165,6 +167,7 @@ const googleLogin = asyncHandler(async (req, res) => {
             name: user.name,
             email: user.email,
             role: user.role,
+            avatar: user.avatar,
         },
         token: generateToken(user._id),
     });
@@ -183,6 +186,8 @@ const updateUserProfile = asyncHandler(async (req, res) => {
             user.password = req.body.password;
         }
 
+        user.avatar = req.body.avatar || user.avatar;
+
         const updatedUser = await user.save();
 
         res.json({
@@ -190,6 +195,7 @@ const updateUserProfile = asyncHandler(async (req, res) => {
             name: updatedUser.name,
             email: updatedUser.email,
             role: updatedUser.role,
+            avatar: updatedUser.avatar,
             token: generateToken(updatedUser._id),
         });
     } else {

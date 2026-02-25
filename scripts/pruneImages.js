@@ -35,7 +35,7 @@ const checkUrl = (url) => {
                 req.destroy();
                 resolve(false);
             });
-        } catch (err) {
+        } catch {
             resolve(false);
         }
     });

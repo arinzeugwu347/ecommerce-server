@@ -25,6 +25,12 @@ const app = express();
 // Security Middleware (General Headers)
 app.use(helmet());
 
+// Middleware
+app.use(cors({
+    origin: process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : ["http://localhost:3000"],
+    credentials: true,
+}));
+
 // Rate Limiting
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
@@ -35,15 +41,14 @@ app.use('/api/', limiter);
 
 // Log requests
 app.use((req, res, next) => {
-    logger.info({ method: req.method, url: req.url, ip: req.ip }, 'Incoming Request');
+    logger.info({
+        method: req.method,
+        url: req.url,
+        ip: req.ip,
+        user: req.user ? req.user.email : 'GUEST'
+    }, 'Incoming Request');
     next();
 });
-
-// Middleware
-app.use(cors({
-    origin: process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : ["http://localhost:3000"],
-    credentials: true,
-}));
 // Webhook route (must be before express.json() for some providers)
 app.use('/api/webhooks', require('./routes/webhookRoutes'));
 
@@ -109,12 +114,26 @@ mongoose.connect(process.env.MONGO_URI, {
 })
     .then(() => {
         logger.info('MongoDB connected successfully');
-        app.listen(PORT, () => {
+        const server = app.listen(PORT, () => {
             logger.info(`Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+        });
+
+        server.on('error', (err) => {
+            if (err.code === 'EADDRINUSE') {
+                logger.error({ port: PORT }, 'Port is already in use. Please kill the process or use a different port.');
+                process.exit(1);
+            } else {
+                logger.error({ error: err.message }, 'Server startup error');
+                process.exit(1);
+            }
         });
     })
     .catch((err) => {
-        logger.error({ error: err.message }, 'MongoDB connection error');
+        logger.error({
+            error: err.message,
+            stack: err.stack,
+            mongoUri: process.env.MONGO_URI ? 'SET' : 'MISSING'
+        }, 'MongoDB connection error');
         process.exit(1);
     });
 
