@@ -5,7 +5,7 @@ const Category = require('../models/Category');
 // @route   GET /api/categories
 // @access  Public
 const getCategories = asyncHandler(async (req, res) => {
-    const categories = await Category.find({}).sort({ name: 1 });
+    const categories = await Category.find({}).sort({ name: 1 }).lean();
     res.json(categories);
 });
 
@@ -13,7 +13,7 @@ const getCategories = asyncHandler(async (req, res) => {
 // @route   GET /api/categories/:id
 // @access  Private/Admin
 const getCategoryById = asyncHandler(async (req, res) => {
-    const category = await Category.findById(req.params.id);
+    const category = await Category.findById(req.params.id).lean();
 
     if (category) {
         res.json(category);

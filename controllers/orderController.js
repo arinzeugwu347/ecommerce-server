@@ -96,7 +96,7 @@ const addOrderItems = asyncHandler(async (req, res) => {
 // @route   GET /api/orders/:id
 // @access  Private
 const getOrderById = asyncHandler(async (req, res) => {
-    const order = await Order.findById(req.params.id).populate('user', 'name email');
+    const order = await Order.findById(req.params.id).populate('user', 'name email').lean();
 
     if (order) {
         if (order.user._id.toString() === req.user._id.toString() || req.user.role === 'admin') {
@@ -139,7 +139,7 @@ const updateOrderToPaid = asyncHandler(async (req, res) => {
 // @route   GET /api/orders/myorders
 // @access  Private
 const getMyOrders = asyncHandler(async (req, res) => {
-    const orders = await Order.find({ user: req.user._id }).sort('-createdAt');
+    const orders = await Order.find({ user: req.user._id }).sort('-createdAt').lean();
     res.json(orders);
 });
 
@@ -157,7 +157,8 @@ const getOrders = asyncHandler(async (req, res) => {
         .populate('user', 'id name')
         .limit(pageSize)
         .skip(pageSize * (page - 1))
-        .sort('-createdAt');
+        .sort('-createdAt')
+        .lean();
 
     res.json({ orders, page, pages: Math.ceil(count / pageSize), total: count });
 });

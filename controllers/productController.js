@@ -57,7 +57,8 @@ const getProducts = asyncHandler(async (req, res) => {
     const products = await Product.find(filter)
         .limit(pageSize)
         .skip(pageSize * (page - 1))
-        .sort(sort);
+        .sort(sort)
+        .lean();
 
     res.json({ products, page, pages: Math.ceil(count / pageSize), total: count });
 });
@@ -68,7 +69,9 @@ const getProducts = asyncHandler(async (req, res) => {
 const getProductById = asyncHandler(async (req, res) => {
     const product = await Product.findOne({
         $or: [{ _id: req.params.id.match(/^[0-9a-fA-F]{24}$/) ? req.params.id : null }, { slug: req.params.id }]
-    }).populate('reviews.user', 'name');
+    })
+        .populate('reviews.user', 'name')
+        .lean();
 
     if (product) {
         res.json(product);
@@ -295,7 +298,7 @@ const deleteProductReview = asyncHandler(async (req, res) => {
 // @route   GET /api/products/top
 // @access  Public
 const getTopProducts = asyncHandler(async (req, res) => {
-    const products = await Product.find({}).sort({ rating: -1 }).limit(3);
+    const products = await Product.find({}).sort({ rating: -1 }).limit(3).lean();
     res.json(products);
 });
 
@@ -304,7 +307,7 @@ const getTopProducts = asyncHandler(async (req, res) => {
 // @access  Public
 const getCategories = asyncHandler(async (req, res) => {
     // Attempt to get from Category model first for more metadata if needed
-    const categoryDocs = await Category.find({});
+    const categoryDocs = await Category.find({}).lean();
     if (categoryDocs.length > 0) {
         res.json(categoryDocs);
     } else {

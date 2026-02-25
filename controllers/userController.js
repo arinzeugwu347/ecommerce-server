@@ -22,7 +22,8 @@ const getUsers = asyncHandler(async (req, res) => {
         .select('-password')
         .limit(pageSize)
         .skip(pageSize * (page - 1))
-        .sort('-createdAt');
+        .sort('-createdAt')
+        .lean();
 
     res.json({ users, page, pages: Math.ceil(count / pageSize), total: count });
 });
@@ -31,7 +32,7 @@ const getUsers = asyncHandler(async (req, res) => {
 // @route   GET /api/users/:id
 // @access  Private/Admin
 const getUserById = asyncHandler(async (req, res) => {
-    const user = await User.findById(req.params.id).select('-password');
+    const user = await User.findById(req.params.id).select('-password').lean();
 
     if (user) {
         res.json(user);

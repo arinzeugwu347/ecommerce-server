@@ -9,7 +9,7 @@ const getWishlist = asyncHandler(async (req, res) => {
         res.status(401);
         throw new Error('User not found');
     }
-    let wishlist = await Wishlist.findOne({ user: req.user._id }).populate('products');
+    let wishlist = await Wishlist.findOne({ user: req.user._id }).populate('products').lean();
 
     if (!wishlist) {
         wishlist = await Wishlist.create({ user: req.user._id, products: [] });

@@ -109,10 +109,12 @@ const getDashboardStats = asyncHandler(async (req, res) => {
     const recentOrders = await Order.find({})
         .populate('user', 'name')
         .sort('-createdAt')
-        .limit(5);
+        .limit(5)
+        .lean();
 
     const lowStockProducts = await Product.find({ countInStock: { $lt: 5 } })
-        .limit(5);
+        .limit(5)
+        .lean();
 
     // Sales by Category
     const salesByCategory = await Order.aggregate([
