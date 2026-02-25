@@ -52,7 +52,8 @@ app.use((req, res, next) => {
 // Webhook route (must be before express.json() for some providers)
 app.use('/api/webhooks', require('./routes/webhookRoutes'));
 
-app.use(express.json());
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(mongoSanitize);
 app.use(hpp());
 
@@ -139,6 +140,9 @@ mongoose.connect(process.env.MONGO_URI, {
 
 // Handle unhandled rejections
 process.on('unhandledRejection', (err) => {
-    logger.fatal({ error: err.message }, 'Unhandled promise rejection. Shutting down...');
+    logger.fatal({
+        error: err.message,
+        stack: err.stack
+    }, 'Unhandled promise rejection. Shutting down...');
     process.exit(1);
 });
