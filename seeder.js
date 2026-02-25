@@ -111,7 +111,7 @@ const importData = async () => {
             {
                 user: adminUser._id,
                 name: 'Fast Charging Power Bank',
-                image: 'https://images.unsplash.com/photo-1625842268584-8f3bf9ff16a0?w=800&auto=format&fit=crop&q=60',
+                image: 'https://images.unsplash.com/photo-1607677686414-994165bac96c?w=800&auto=format&fit=crop&q=60',
                 brand: 'JuiceUp',
                 category: 'Electronics',
                 description: 'High-capacity power bank with ultra-fast charging capabilities.',
@@ -227,7 +227,7 @@ const importData = async () => {
             {
                 user: adminUser._id,
                 name: 'Non-Stick Cookware Set',
-                image: 'https://images.unsplash.com/photo-1583210452924-4f056d687440?w=800&auto=format&fit=crop&q=60',
+                image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&auto=format&fit=crop&q=60',
                 brand: 'ChefChoice',
                 category: 'Home & Garden',
                 description: 'A 10-piece non-stick cookware set for effortless healthy cooking.',
@@ -241,7 +241,7 @@ const importData = async () => {
             {
                 user: adminUser._id,
                 name: 'Memory Foam Pillow',
-                image: 'https://images.unsplash.com/photo-1631677461626-4740e2b4f2a7?w=800&auto=format&fit=crop&q=60',
+                image: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&auto=format&fit=crop&q=60',
                 brand: 'RestWell',
                 category: 'Home & Garden',
                 description: 'Ergonomic memory foam pillow for a deeper and more restful sleep.',
@@ -255,7 +255,7 @@ const importData = async () => {
             {
                 user: adminUser._id,
                 name: 'Succulent Plant Set',
-                image: 'https://images.unsplash.com/photo-1509423350716-97f9360b4e10?w=800&auto=format&fit=crop&q=60',
+                image: 'https://images.unsplash.com/photo-1520302630591-fd1c66ed8181?w=800&auto=format&fit=crop&q=60',
                 brand: 'GreenThumb',
                 category: 'Home & Garden',
                 description: 'A collection of 3 beautiful, low-maintenance succulent plants.',
@@ -285,7 +285,7 @@ const importData = async () => {
             {
                 user: adminUser._id,
                 name: 'Adjustable Dumbbell Set',
-                image: 'https://images.unsplash.com/photo-1586406472064-964648785002?w=800&auto=format&fit=crop&q=60',
+                image: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&auto=format&fit=crop&q=60',
                 brand: 'IronStrength',
                 category: 'Sports & Outdoors',
                 description: 'Compact and adjustable dumbbell set for versatile home workouts.',
